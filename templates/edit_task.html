@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+</head>
+<body>
+
+<h2>Edit Task</h2>
+
+<form method="POST" action="/update_task/{{ task[0] }}">
+
+    <!-- TITLE -->
+    <label>Title</label><br>
+    <input type="text" name="title" value="{{ task[1] }}" required><br><br>
+
+    <!-- DESCRIPTION -->
+    <label>Description</label><br>
+    <textarea name="description" required>{{ task[2] }}</textarea><br><br>
+
+    <!-- DEADLINE (FIXED FORMAT) -->
+    <label>Deadline</label><br>
+    <input type="date" name="deadline" value="{{ task[4][:10] }}" required><br><br>
+
+    <!-- MAX MARKS -->
+    <label>Max Marks</label><br>
+    <input type="number" name="max_marks" value="{{ task[5] }}" required><br><br>
+
+    <!-- SUBMIT BUTTON (FORCE SUBMIT) -->
+    <button type="submit" onclick="this.disabled=true; this.form.submit();">
+        Update Task
+    </button>
+
+</form>
+
+</body>
+</html>

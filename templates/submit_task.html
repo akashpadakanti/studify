@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Submit Task</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="submit-container">
+
+<h2>Submit Task</h2>
+
+<p><b>Task:</b> {{ task[1] }}</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="file" accept=".pdf,.zip,.doc,.docx" required>
+<button type="submit" class="submit-btn">Upload </button>
+
+<a href="/student_subjects" class="cancel-btn">Cancel</a>
+
+</form>
+
+</div>
+
+</body>
+</html>

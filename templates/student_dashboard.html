@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo-section">
+    <img src="{{ url_for('static', filename='images/college_logo.png') }}" 
+         alt="College Logo" 
+         class="college-logo">
+    <h2>STUDIFY</h2>
+</div>
+
+
+
+<a href="{{ url_for('main.student_dashboard') }}"
+   class="{% if request.path == '/student_dashboard' %}active{% endif %}">
+   <i class="fa-solid fa-house"></i> Dashboard
+</a>
+
+<a href="{{ url_for('main.student_subjects') }}"
+   class="{% if request.path.startswith('/student_subjects') %}active{% endif %}">
+   <i class="fa-solid fa-book"></i> My Tasks
+</a>
+
+<a href="{{ url_for('main.student_marks') }}"
+   class="{% if request.path.startswith('/student_marks') or request.path.startswith('/subject_marks') %}active{% endif %}">
+   <i class="fa-solid fa-chart-column"></i> Marks
+</a>
+
+<a href="{{ url_for('main.change_password_page') }}"
+   class="{% if request.path == '/change_password' %}active{% endif %}">
+   <i class="fa-solid fa-lock"></i> Change Password
+</a>
+
+<a href="{{ url_for('main.logout') }}">
+   <i class="fa-solid fa-right-from-bracket"></i> Logout
+</a>
+
+</div>
+
+<div class="main-content">
+
+<h1>Welcome {{ student_id }} 👋</h1>
+{% if alerts %}
+<div class="alerts-box">
+
+    {% for alert in alerts %}
+    <div class="alert-item 
+        {% if '❌' in alert %}alert-danger
+        {% elif '⚠️' in alert %}alert-warning
+        {% else %}alert-info
+        {% endif %}">
+        
+        {{ alert }}
+    
+    </div>
+    {% endfor %}
+
+</div>
+{% endif %}
+<div class="main-content student-dashboard">
+    <div class="stats-container">
+    <a href="{{ url_for('main.student_subjects') }}" class="card-link">
+        <div class="stat-card total-card">
+            <i class="fa-solid fa-list-check"></i>
+            <h2>{{ total_tasks }}</h2>
+            <p>Total Tasks</p>
+        </div>
+    </a>
+
+    <a href="{{ url_for('main.student_marks') }}" class="card-link">
+        <div class="stat-card submitted-card">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>{{ submitted_tasks }}</h2>
+            <p>Submitted</p>
+        </div>
+    </a>
+
+    <a href="{{ url_for('main.student_subjects') }}" class="card-link">
+        <div class="stat-card pending-card">
+            <i class="fa-solid fa-clock"></i>
+            <h2>{{ pending_tasks }}</h2>
+            <p>Pending</p>
+        </div>
+    </a>
+</div>
+</div>
+
+
+
+
+
+</body>
+</html>

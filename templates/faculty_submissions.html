@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Student Submissions</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}?v=5">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='images/college_logo.png') }}" 
+             alt="College Logo" 
+             class="college-logo">
+        <h2>STUDIFY</h2>
+    </div>
+
+    <a href="{{ url_for('main.faculty_dashboard') }}"
+       class="{% if request.path == '/faculty_dashboard' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a href="{{ url_for('main.create_task') }}"
+       class="{% if request.path.startswith('/create_task') %}active{% endif %}">
+        <i class="fa-solid fa-plus"></i> Create Task
+    </a>
+
+    <a href="{{ url_for('main.view_tasks') }}"
+       class="{% if request.path.startswith('/view_tasks') %}active{% endif %}">
+        <i class="fa-solid fa-list-check"></i> View Created Tasks
+    </a>
+
+    <a href="{{ url_for('main.tasks_submissions') }}"
+       class="{% if request.path.startswith('/tasks_submissions') or request.path.startswith('/task_submissions') %}active{% endif %}">
+        <i class="fa-solid fa-file-arrow-up"></i> View Submissions
+    </a>
+
+    <a href="{{ url_for('main.change_password_page') }}"
+       class="{% if request.path == '/change_password' %}active{% endif %}">
+        <i class="fa-solid fa-lock"></i> Change Password
+    </a>
+
+    <a href="{{ url_for('main.logout') }}">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+
+</div>
+
+<div class="main-content">
+
+    <a href="{{ url_for('main.tasks_submissions') }}" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back
+    </a>
+
+    <h1>Student Submissions</h1>
+    <div style="overflow-x: auto; width: 100;">
+
+<table class="task-table submissions table">
+
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>File</th>
+            <th>Submitted At</th>
+            <th>Late Days</th>
+            <th>Auto Marks</th>
+            <th>Marks Assigned</th>
+            <th>Feedback</th>
+            <th>Assign Marks</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for s in submissions %}
+
+        <tr>
+
+            <td>{{ s[1] }}</td>
+
+            <td>
+                <a href="{{ url_for('main.view_file', filename=s[3].split('/')[-1].strip()) }}" target="_blank">View</a>
+                |
+                <a href="{{ url_for('main.download_file', filename=s[3].split('/')[-1].strip()) }}">Download</a>
+            </td>
+
+            <td>{{ s[4] }}</td>
+
+            <td>{{ s[5] }}</td>
+
+            <td>{{ s[6] if s[6] else 'None' }}</td>
+
+            <td>
+                {{ s[7] if s[7] else 'Not Assigned' }}
+            </td>
+
+            <td>
+                {{ s[8] if s[8] else '-' }}
+            </td>
+
+            <td>
+            {% if s[7] == None %}
+
+                <form action="/assign_marks/{{ s[0] }}" method="POST" class="action-box">
+
+                    <input type="number"
+                           name="marks"
+                           min="0" max="100"
+                           required
+                           class="marks-input">
+
+                    <input type="text"
+                           name="feedback"
+                           placeholder="Feedback"
+                           class="feedback-input">
+
+                    <button type="submit" class="save-btn">Save</button>
+
+                </form>
+
+            {% else %}
+                ✔
+            {% endif %}
+            </td>
+
+        </tr>
+
+    {% endfor %}
+    </tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

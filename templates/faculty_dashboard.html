@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Faculty Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo-section">
+    <img src="{{ url_for('static', filename='images/college_logo.png') }}" 
+         alt="College Logo" 
+         class="college-logo">
+    <h2>STUDIFY</h2>
+</div>
+
+    
+
+    <a href="{{ url_for('main.create_task') }}">
+    <i class="fa-solid fa-plus"></i> Create Task
+</a>
+
+<a href="{{ url_for('main.view_tasks') }}">
+    <i class="fa-solid fa-list-check"></i> View Created Tasks
+</a>
+
+<a href="{{ url_for('main.tasks_submissions') }}">
+    <i class="fa-solid fa-file-arrow-up"></i> View Submissions
+</a>
+
+<a href="/reports">
+    <i class="fa-solid fa-chart-line"></i> Reports
+</a>
+
+<a href="{{ url_for('main.change_password_page') }}">
+    <i class="fa-solid fa-lock"></i> Change Password
+</a>
+
+<a href="{{ url_for('main.logout') }}">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+</a>
+
+</div>
+
+
+<div class="main-content faculty-dashboard">
+
+<h1>WELCOME PROFESSOR</h1>
+
+<div class="stats-container">
+
+    <!-- TOTAL TASKS -->
+    <div class="stat-card total-card">
+        <i class="fa-solid fa-list"></i>
+        <h2>{{ total_tasks }}</h2>
+        <p>Total Tasks</p>
+    </div>
+
+    <!-- ACTIVE TASKS -->
+    <div class="stat-card active-card">
+        <i class="fa-solid fa-check-circle"></i>
+        <h2>{{ active_tasks }}</h2>
+        <p>Active Tasks</p>
+    </div>
+
+    <!-- EXPIRED TASKS -->
+    <div class="stat-card expired-card">
+        <i class="fa-solid fa-clock"></i>
+        <h2>{{ expired_tasks }}</h2>
+        <p>Expired Tasks</p>
+    </div>
+
+</div>  <!-- ✅ THIS IS IMPORTANT -->
+
+</div>
+</body>
+</html>

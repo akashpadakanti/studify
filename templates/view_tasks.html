@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Created Tasks</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='images/college_logo.png') }}" 
+             alt="College Logo" 
+             class="college-logo">
+        <h2>STUDIFY</h2>
+    </div>
+
+    <a href="{{ url_for('main.faculty_dashboard') }}"
+   class="{% if request.path == '/faculty_dashboard' %}active{% endif %}">
+    <i class="fa-solid fa-house"></i> Dashboard
+</a>
+
+<a href="{{ url_for('main.create_task') }}"
+   class="{% if request.path.startswith('/create_task') %}active{% endif %}">
+    <i class="fa-solid fa-plus"></i> Create Task
+</a>
+
+<a href="{{ url_for('main.view_tasks') }}"
+   class="{% if request.path.startswith('/view_tasks') %}active{% endif %}">
+    <i class="fa-solid fa-list-check"></i> View Created Tasks
+</a>
+
+<a href="{{ url_for('main.tasks_submissions') }}"
+   class="{% if request.path.startswith('/tasks_submissions') or request.path.startswith('/task_submissions') %}active{% endif %}">
+    <i class="fa-solid fa-file-arrow-up"></i> View Submissions
+</a>
+
+<a href="{{ url_for('main.change_password_page') }}"
+   class="{% if request.path == '/change_password' %}active{% endif %}">
+    <i class="fa-solid fa-lock"></i> Change Password
+</a>
+
+<a href="{{ url_for('main.logout') }}">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+</a>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+<div class="main-content tasks-page">
+
+    <div class="top-bar">
+        <h1>Created Tasks</h1>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>Total Tasks</h3>
+            <p>{{ total_count }}</p>
+        </div>
+
+        <div class="stat-card active-card">
+            <h3>Active Tasks</h3>
+            <p>{{ active_count }}</p>
+        </div>
+
+        <div class="stat-card expired-card">
+            <h3>Expired Tasks</h3>
+            <p>{{ expired_count }}</p>
+        </div>
+    </div>
+
+    {% if tasks %}
+        <table class="task-table">
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>File</th>
+                <th>Subject</th>
+                <th>Deadline</th>
+                <th>Max Marks</th>
+                <th>Status</th>
+                
+                <th>Actions</th>
+            </tr>
+
+            {% for task in tasks %}
+            <tr>
+    <td>{{ task[1] }}</td>
+    <td>{{ task[2] }}</td>
+
+    <td>
+        {% if task[6] %}
+            <a href="/view_file/{{ task[6] }}" target="_blank">View</a> |
+            <a href="/download_file/{{ task[6] }}">Download</a>
+        {% else %}
+            No File
+        {% endif %}
+    </td>
+
+    <td>{{ task[3] }}</td>
+    <td>{{ task[4] }}</td>
+    <td>{{ task[5] }}</td>
+
+    <td>
+        {% if task[8] == "Active" %}
+            <span class="active-status">Active</span>
+        {% else %}
+            <span class="expired-status">Expired</span>
+        {% endif %}
+    </td>
+
+    
+
+    <td>
+        <button class="edit-btn"
+            onclick="openEditModal('{{ task[0] }}','{{ task[1] }}','{{ task[2] }}','{{ task[4] }}','{{ task[5] }}')">
+            Edit
+        </button>
+
+        <a href="/delete_task/{{ task[0] }}" 
+           class="delete-btn"
+           onclick="return confirm('Are you sure?')">
+            Delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>No tasks created yet.</p>
+{% endif %}
+
+</div>
+
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeEditModal()">&times;</span>
+        <h2>Edit Task</h2>
+
+        <form id="editForm" method="POST">
+            <label>Title</label>
+            <input type="text" name="title" id="editTitle" required>
+
+            <label>Description</label>
+            <textarea name="description" id="editDescription" required></textarea>
+
+            <label>Deadline</label>
+            <input type="date" name="deadline" id="editDeadline" required>
+
+            <label>Max Marks</label>
+            <input type="number" name="max_marks" id="editMarks" required>
+
+            <button type="submit" class="edit-btn">Update</button>
+        </form>
+    </div>
+</div>
+
+
+<script>
+function openEditModal(id, title, description, deadline, marks) {
+    document.getElementById("editModal").style.display = "block";
+    document.getElementById("editTitle").value = title;
+    document.getElementById("editDescription").value = description;
+    document.getElementById("editDeadline").value = deadline;
+    document.getElementById("editMarks").value = marks;
+    document.getElementById("editForm").action = "/update_task/" + id;
+}
+
+function closeEditModal() {
+    document.getElementById("editModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    var modal = document.getElementById("editModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+
+document.getElementById("editForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const form = e.target;
+    const actionUrl = form.action;
+
+    fetch(actionUrl, {
+        method: "POST",
+        body: new FormData(form)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === "success") {
+            closeEditModal();
+            location.reload();
+        }
+    });
+});
+
+
+
+</script>
+
+</body>
+</html>

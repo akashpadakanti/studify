@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Subject Tasks</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo-section">
+    <img src="{{ url_for('static', filename='images/college_logo.png') }}" 
+         alt="College Logo" 
+         class="college-logo">
+    <h2>STUDIFY</h2>
+</div>
+
+<a href="/student_dashboard">Dashboard</a>
+<a href="/student_subjects">My Subjects</a>
+<a href="/logout">Logout</a>
+
+</div>
+
+
+<div class="main-content">
+
+<h1>Tasks</h1>
+
+{% if tasks %}
+<table class="task-table">
+
+<tr>
+<th>Title</th>
+<th>Description</th>
+<th>FILE</th>
+<th>Deadline</th>
+<th>Max Marks</th>
+<th>Status</th>
+<th>Submission</th>
+<th>Submitted At</th>
+<th>Action</th>
+</tr>
+
+{% for task in tasks %}
+
+<tr>
+
+<td>{{ task[1] }}</td>
+<td>{{ task[2] }}</td>
+
+<!-- ✅ FILE COLUMN FIX -->
+<td>
+{% if task[5] %}
+<a href="/view_file/{{ task[5].split('/')[-1] }}" target="_blank">View</a> |
+<a href="/download_file/{{ task[5].split('/')[-1] }}">Download</a>
+{% else %}
+No File
+{% endif %}
+</td>
+
+<td>{{ task[3] }}</td>
+<td>{{ task[4] }}</td>
+
+<td>
+
+{% if task[3] == current_date %}
+<span class="due">Due Today</span>
+
+{% elif task[3] > current_date %}
+<span class="active">Active</span>
+
+{% else %}
+<span class="expired">Expired</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if task[7] == "Submitted" %}
+<span class="submitted">Submitted ✔</span>
+{% else %}
+<span class="not-submitted">Not Submitted</span>
+{% endif %}
+
+</td>
+
+<td>
+
+{% if task[8] %}
+{{ task[8][:16] }}
+{% else %}
+-
+{% endif %}
+
+</td>
+
+<td>
+
+{% if task[7] == "Submitted" %}
+
+Already Submitted
+
+{% else %}
+
+<a class="submit-btn" href="/submit_task/{{ task[0] }}">Submit Task</a>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+{% else %}
+
+<div class="no-task-card">
+No tasks available for this subject.
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

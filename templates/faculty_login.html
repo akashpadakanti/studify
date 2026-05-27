@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Login</title>
+
+    <style>
+        .error-input {
+            border: 2px solid red;
+        }
+
+        .error-text {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        input {
+            padding: 8px;
+            width: 250px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h2>Faculty Login</h2>
+
+<form method="POST" action="{{ url_for('main.faculty_login') }}">
+
+    
+    <input type="text" name="username" placeholder="Faculty Username"
+        class="{% if faculty_error %}error-input{% endif %}" required>
+    <br><br>
+
+    <!-- PASSWORD -->
+    <input type="password" name="password" placeholder="Password"
+        class="{% if faculty_error %}error-input{% endif %}" required>
+    <br>
+
+    <!-- ERROR MESSAGE -->
+    {% if faculty_error %}
+    <p class="error-text">{{ faculty_error }}</p>
+    {% endif %}
+
+    <br>
+    <button type="submit">Login</button>
+
+</form>
+
+<br>
+<a href="/">Back</a>
+
+</body>
+</html>

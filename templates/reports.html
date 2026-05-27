@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Reports</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<!-- ✅ SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='images/college_logo.png') }}" 
+             alt="College Logo" 
+             class="college-logo">
+        <h2>STUDIFY</h2>
+    </div>
+
+    <a href="/faculty_dashboard">Dashboard</a>
+    <a href="/create_task">Create Task</a>
+    <a href="/view_tasks">View Created Tasks</a>
+    <a href="/faculty_submissions">View Submissions</a>
+    <a href="/reports" class="active">Reports</a>
+    <a href="/change_password">Change Password</a>
+    <a href="/logout">Logout</a>
+
+</div>
+
+
+<!-- ✅ MAIN CONTENT -->
+<div class="main-content">
+
+<h1>Download Reports</h1>
+
+{% if tasks %}
+
+<table class="modern-table">
+
+<tr>
+    <th>S.No</th>
+    <th>Task Title</th>
+    <th>Download</th>
+</tr>
+
+{% for t in tasks %}
+
+<tr>
+
+<td>{{ loop.index }}</td>
+<td>{{ t[1] }}</td>
+
+<td>
+    <a href="/download_report/{{ t[0] }}" class="download-btn">
+        Download ZIP
+    </a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No reports available.</p>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

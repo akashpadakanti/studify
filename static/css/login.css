@@ -1,0 +1,122 @@
+/* ================= BODY ================= */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #fff8e1, #fff3cc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* ================= MAIN CONTAINER ================= */
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 40px;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 70px;
+    background: #fff3cc;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.college-name {
+    color: #ff6f00;
+    margin: 0;
+}
+
+.main-title {
+    margin-top: 15px;
+    font-size: 36px;
+    color: #ff6f00;
+}
+
+/* ================= LOGIN SECTION ================= */
+
+.login-section {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+}
+
+/* ================= LOGIN CARD ================= */
+
+.login-card {
+    width: 40%;
+    background: #fffaf0;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.login-card h3 {
+    color: #ff6f00;
+    margin-bottom: 20px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.login-card input:focus {
+    border-color: #ff8c00;
+    outline: none;
+}
+
+/* ================= BUTTON ================= */
+
+.login-card button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #ff8c00, #ff6f00);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-card button:hover {
+    transform: scale(1.05);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+    .login-section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .login-card {
+        width: 80%;
+    }
+}

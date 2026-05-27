@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>STUDIFY Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo-area">
+            <img src="{{ url_for('static', filename='images/college_logo.png') }}" class="logo">
+            <h2 class="college-name">VIGNANA BHARATHI INSTITUTE OF TECHNOLOGY</h2>
+        </div>
+
+        <h1 class="main-title">STUDIFY</h1>
+    </div>
+
+    <!-- LOGIN BOXES -->
+    <div class="login-section">
+
+        <!-- Faculty Login -->
+        <div class="login-card">
+            <h3>Faculty Login</h3>
+            <form action="/faculty_login" method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+        <!-- Student Login -->
+        <div class="login-card">
+            <h3>Student Login</h3>
+            <form action="/student_login" method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

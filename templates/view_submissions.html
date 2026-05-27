@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submissions</title>
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+<h1>Student Submissions</h1>
+
+<table class="submissions-table">
+
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Submitted At</th>
+            <th>Late Days</th>
+            <th>Auto Marks</th>
+            <th>Assign Marks</th>
+            <th>File</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for s in submissions %}
+        <tr>
+
+            <!-- Student -->
+            <td>{{ s[0] }}</td>
+
+            <!-- Submitted Time -->
+            <td>{{ s[1][:16] }}</td>
+
+            <!-- Late Days -->
+            <td>{{ s[2] }}</td>
+
+            <!-- Auto Marks -->
+            <td>{{ s[3] }}</td>
+
+            <!-- Marks + Save -->
+            <td>
+                <form action="/assign_marks/{{ s[6] }}" method="POST" class="action-box">
+
+                    <input type="number"
+                           name="marks"
+                           value="{{ s[4] if s[4] else s[3] }}"
+                           class="marks-input">
+
+                    <button type="submit" class="save-btn">
+                        Save
+                    </button>
+
+                </form>
+            </td>
+
+            <!-- File Download -->
+            <td>
+                <a href="/{{ s[5] }}" download class="download-btn">
+                    <i class="fa-solid fa-download"></i> Download
+                </a>
+            </td>
+
+        </tr>
+    {% endfor %}
+    </tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>

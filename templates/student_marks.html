@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>My Marks</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="sidebar">
+
+    <div class="logo-section">
+    <img src="{{ url_for('static', filename='images/college_logo.png') }}" 
+         alt="College Logo" 
+         class="college-logo">
+    <h2>STUDIFY</h2>
+</div>
+
+    <a href="{{ url_for('main.student_dashboard') }}"
+       class="{% if request.path == '/student_dashboard' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a href="{{ url_for('main.student_subjects') }}"
+       class="{% if request.path.startswith('/student_subjects') %}active{% endif %}">
+        <i class="fa-solid fa-book"></i> My Tasks
+    </a>
+
+    <a href="{{ url_for('main.student_marks') }}"
+       class="{% if request.path.startswith('/student_marks') or request.path.startswith('/subject_marks') %}active{% endif %}">
+        <i class="fa-solid fa-chart-column"></i> Marks
+    </a>
+
+    <a href="{{ url_for('main.change_password_page') }}"
+       class="{% if request.path == '/change_password' %}active{% endif %}">
+        <i class="fa-solid fa-lock"></i> Change Password
+    </a>
+
+    <a href="{{ url_for('main.logout') }}">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+
+</div>
+
+<div class="main-content">
+
+<h1>My Marks</h1>
+
+<table class="task-table">
+
+<tr>
+<th>Subject</th>
+<th>Task</th>
+<th>File</th>
+<th>Assigned Marks</th>
+
+</tr>
+
+{% for d in data %}
+
+<tr>
+
+<td>{{ d[0] }}</td>
+<td>{{ d[1] }}</td>
+
+<td>
+    <a href="{{ url_for('main.view_file', filename=d[2].split('/')[-1]) }}" target="_blank">
+        View
+    </a>
+</td>
+
+<td>
+    {% if d[3] %}
+        {{ d[3] }}
+    {% else %}
+        Not Assigned
+    {% endif %}
+</td>
+
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

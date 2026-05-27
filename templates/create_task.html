@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Task</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo-section">
+    <img src="{{ url_for('static', filename='images/college_logo.png') }}" 
+         alt="College Logo" 
+         class="college-logo">
+    <h2>STUDIFY</h2>
+</div>
+
+    
+
+    <a href="{{ url_for('main.faculty_dashboard') }}">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+    <a href="{{ url_for('main.create_task') }}"
+       class="{% if request.path.startswith('/create_task') %}active{% endif %}">
+        <i class="fa-solid fa-plus"></i> Create Task
+    </a>
+
+    <a href="{{ url_for('main.view_tasks') }}"
+       class="{% if request.path.startswith('/view_tasks') %}active{% endif %}">
+        <i class="fa-solid fa-list-check"></i> View Created Tasks
+    </a>
+
+    <a href="{{ url_for('main.tasks_submissions') }}"
+   class="{% if request.path.startswith('/tasks_submissions') %}active{% endif %}">
+    <i class="fa-solid fa-file-arrow-up"></i> View Submissions
+</a>
+
+    <a href="#"
+       class="{% if request.path.startswith('/reports') %}active{% endif %}">
+        <i class="fa-solid fa-chart-line"></i> Reports
+    </a>
+
+    <a href="{{ url_for('main.change_password_page') }}"
+       class="{% if request.path == '/change_password' %}active{% endif %}">
+        <i class="fa-solid fa-lock"></i> Change Password
+    </a>
+
+    <a href="{{ url_for('main.logout') }}">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+
+</div>
+<div class="main-content">
+
+    <h1>Create Task</h1>
+
+    <div class="form-card">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Subject</label>
+            <select name="subject" required>
+                {% for subject in subjects %}
+                <option value="{{ subject[0] }}">
+                    {{ subject[1] }} ({{ subject[0] }})
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Title</label>
+            <input type="text" name="title" placeholder="Enter task title" required>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Enter task description" required></textarea>
+            <label>Upload File (optional)</label>
+             <input type="file" name="task_file">
+
+            <label>Deadline</label>
+            <input type="date" name="deadline" required>
+
+            <label>Maximum Marks</label>
+            <input type="number" name="max_marks" required>
+
+            <button type="submit" class="create-btn">Create Task</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

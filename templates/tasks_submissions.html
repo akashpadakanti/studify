@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Task</title>
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- YOUR CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+<!-- ✅ SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='images/college_logo.png') }}" class="college-logo">
+        <h2>STUDIFY</h2>
+    </div>
+
+    <a href="{{ url_for('main.faculty_dashboard') }}">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a href="{{ url_for('main.create_task') }}">
+        <i class="fa-solid fa-plus"></i> Create Task
+    </a>
+
+    <a href="{{ url_for('main.view_tasks') }}">
+        <i class="fa-solid fa-list-check"></i> View Created Tasks
+    </a>
+
+    <a href="{{ url_for('main.tasks_submissions') }}" class="active">
+        <i class="fa-solid fa-file-arrow-up"></i> View Submissions
+    </a>
+
+    <a href="{{ url_for('main.change_password_page') }}">
+        <i class="fa-solid fa-lock"></i> Change Password
+    </a>
+
+    <a href="{{ url_for('main.logout') }}">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+
+</div>
+
+
+
+<div class="main-content">
+<h2>Select Task</h2>
+
+<style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #f57c00;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+}
+
+
+table, th, td {
+    border: none;
+}
+
+
+tr {
+    border-bottom: 1px solid #f1f1f1;
+}
+</style>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Task Title</th>
+            <th>Due Date</th>
+            <th>Submissions Count</th>
+            <th>Graded / Not Graded</th>
+            <th>Submissions</th> 
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ loop.index }}</td>
+
+            <td>{{ task[1] }}</td>
+
+            <td>{{ task[2] }}</td>
+
+            <td>{{ task[3] }} / {{ task[4] }}</td>
+            <td>{{ task[5] }} / {{ task[6] }}</td>
+
+            <td>
+                <a href="/task_submissions/{{ task[0] }}">
+                    <button style="background:#f57c00; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;">
+                        View
+                    </button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+</div>
+
+</div>
+
+</body>
+</html>    
+
+    
+
